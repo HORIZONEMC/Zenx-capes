@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "zenx_capes",
+  "version": "0.1.0",
+  "name": "ZENX Capes",
+  "description": "A lightweight cape gallery and shared cape project.",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.zenx.capes.ZenxCapes"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.4",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
