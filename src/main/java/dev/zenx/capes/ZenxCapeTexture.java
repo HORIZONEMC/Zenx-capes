@@ -1,10 +1,10 @@
 package dev.zenx.capes;
 
+import com.mojang.blaze3d.platform.NativeImage;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.resources.Identifier;
-import net.minecraft.client.renderer.texture.NativeImage;
 
 import java.io.IOException;
 
@@ -35,15 +35,15 @@ public final class ZenxCapeTexture {
 
         int[] pixels;
         if (cape.textureFile() != null) {
-            try (NativeImage image = NativeImage.read(cape.textureFile())) {
-                if (image.getWidth() != 64 || image.getHeight() != 32) {
+            try (NativeImage source = NativeImage.read(cape.textureFile())) {
+                if (source.getWidth() != 64 || source.getHeight() != 32) {
                     lastCape = "";
                     return;
                 }
                 pixels = new int[64 * 32];
                 for (int y = 0; y < 32; y++) {
                     for (int x = 0; x < 64; x++) {
-                        pixels[y * 64 + x] = image.getPixel(x, y);
+                        pixels[y * 64 + x] = source.getPixel(x, y);
                     }
                 }
             } catch (IOException e) {
@@ -54,11 +54,11 @@ public final class ZenxCapeTexture {
             pixels = CyberGlitch.frame(selected, frame);
         }
 
-        var image = texture.getPixels();
-        if (image == null) return;
+        var target = texture.getPixels();
+        if (target == null) return;
         for (int y = 0; y < 32; y++) {
             for (int x = 0; x < 64; x++) {
-                image.setPixel(x, y, pixels[y * 64 + x]);
+                target.setPixel(x, y, pixels[y * 64 + x]);
             }
         }
         texture.upload();
