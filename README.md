@@ -1,17 +1,24 @@
 # ZENX Capes
 
-Fabric client mod for Minecraft 1.21.11 (Java 21).
+Fabric client mod for Minecraft Java 1.21.11, Java 21. Designed to keep the client lightweight for mobile Java launchers.
 
-## Status
-Initial project scaffold. Cape rendering, gallery, selection and network synchronization are not implemented yet.
+## Current implementation
 
-## Planned features
-- Cape gallery and preview
-- Local selection and custom cape textures
-- Optional shared cape network for players with the mod installed
-- Lightweight mobile launcher compatibility target
+- Press **V** to open the ZENX Cape Gallery.
+- Choose **ZENX Cyber Glitch**, **Violet Pulse**, or **Crimson**.
+- Selection is saved locally in `config/zenx-capes.properties`.
+- `/zenxcapes`, `/zenxcapes gallery`, `/zenxcapes select <id>`, and `/zenxcapes off` commands.
+- Procedural 64x32 cape-atlas frame generation with deterministic, tick-based animation patterns.
 
-Official Minecraft cape ownership is not changed. Vanilla clients will not see custom network capes. Use original or appropriately licensed artwork.
+## Work still required
+
+- Connect generated frames to Minecraft's player cape renderer.
+- Verify all three capes in a live 1.21.11 client, including elytra and cape visibility settings.
+- Add a safe multiplayer sharing design. A client-only mod cannot force vanilla clients to display custom capes; shared visibility requires compatible clients and a server-side or agreed synchronization method.
+- Test performance on low-memory Android/Pojav-style devices and publish a tested release JAR.
 
 ## Build
-Run the Build ZENX Capes GitHub Actions workflow, then download the artifact. Build locally with Gradle 9.2.1 and Java 21: `gradle build`.
+
+GitHub Actions builds with Gradle 9.2.1 and Java 21. Download the `zenx-capes-1.21.11` artifact from a successful workflow run.
+
+This project uses original ZENX artwork. It does not grant or change official Minecraft cape ownership.
