@@ -4,8 +4,11 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.resources.Identifier;
+import net.minecraft.client.renderer.texture.NativeImage;
 
-/** Updates one small GPU texture on client ticks, never during the render pass. */
+import java.io.IOException;
+
+/** Updates the cape GPU texture on client ticks, never during the render pass. */
 public final class ZenxCapeTexture {
     public static final Identifier TEXTURE_ID =
         Identifier.fromNamespaceAndPath("zenx_capes", "dynamic/cape");
@@ -30,7 +33,27 @@ public final class ZenxCapeTexture {
             manager.register(TEXTURE_ID, texture);
         }
 
-        int[] pixels = CyberGlitch.frame(selected, frame);
+        int[] pixels;
+        if (cape.textureFile() != null) {
+            try (NativeImage image = NativeImage.read(cape.textureFile())) {
+                if (image.getWidth() != 64 || image.getHeight() != 32) {
+                    lastCape = "";
+                    return;
+                }
+                pixels = new int[64 * 32];
+                for (int y = 0; y < 32; y++) {
+                    for (int x = 0; x < 64; x++) {
+                        pixels[y * 64 + x] = image.getPixel(x, y);
+                    }
+                }
+            } catch (IOException e) {
+                lastCape = "";
+                return;
+            }
+        } else {
+            pixels = CyberGlitch.frame(selected, frame);
+        }
+
         var image = texture.getPixels();
         if (image == null) return;
         for (int y = 0; y < 32; y++) {

@@ -5,7 +5,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Properties;
 
-/** Local selection only; not yet connected to the game renderer. */
+/** Stores the locally rendered cape selection. */
 public final class CapeSelection {
     private final Path file;
     private String selected = "";
@@ -15,7 +15,7 @@ public final class CapeSelection {
         Properties p = new Properties();
         try (var in = Files.newInputStream(file)) { p.load(in); }
         String id = p.getProperty("cape", "");
-        selected = CapeCatalog.find(id) == null ? "" : id;
+        selected = id.isEmpty() || CapeCatalog.find(id) != null ? id : "";
     }
     public String selected() { return selected; }
     public void select(String id) throws IOException {

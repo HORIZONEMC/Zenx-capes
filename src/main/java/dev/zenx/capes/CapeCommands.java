@@ -18,14 +18,14 @@ public final class CapeCommands {
                 }))
                 .executes(ctx -> {
                     ctx.getSource().sendFeedback(Component.literal("ZENX Capes: " +
-                        CapeCatalog.ALL.stream().map(CapeCatalog.Cape::id).toList() +
+                        CapeCatalog.all().stream().map(CapeCatalog.Cape::id).toList() +
                         " | Selected: " + ZenxCapes.selection().selected() +
                         " | /zenxcapes select <id> or /zenxcapes off"));
                     return 1;
                 })
                 .then(literal("select").then(argument("id", StringArgumentType.word())
                     .suggests((ctx, builder) -> {
-                        CapeCatalog.ALL.forEach(c -> builder.suggest(c.id()));
+                        CapeCatalog.all().forEach(c -> builder.suggest(c.id()));
                         return builder.buildFuture();
                     })
                     .executes(ctx -> select(ctx.getSource(), StringArgumentType.getString(ctx, "id")))))

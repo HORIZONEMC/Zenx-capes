@@ -12,7 +12,7 @@ import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 
-/** Draws the locally selected ZENX cape on player avatars. */
+/** Draws the locally selected ZENX or local-library cape on the user's avatar. */
 public final class ZenxCapeLayer extends RenderLayer<AvatarRenderState, PlayerModel> {
     private final PlayerCapeModel capeModel;
 
@@ -31,7 +31,7 @@ public final class ZenxCapeLayer extends RenderLayer<AvatarRenderState, PlayerMo
         CapeCatalog.Cape selected = ZenxCapes.selection() == null
             ? null : CapeCatalog.find(ZenxCapes.selection().selected());
         Minecraft client = Minecraft.getInstance();
-        if (selected == null || !state.showCape || state.isSpectator
+        if (selected == null || state.isSpectator
             || client.player == null || state.id != client.player.getId()) return;
 
         capeModel.setupAnim(state);
