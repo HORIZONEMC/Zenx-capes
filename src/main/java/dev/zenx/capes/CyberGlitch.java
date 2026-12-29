@@ -20,10 +20,41 @@ public final class CyberGlitch {
                 }
             }
         }
+        // Draw a compact 3x5 glyph label on the back panel.
+        String label = word(tick);
+        int start = 12 + Math.max(0, (10 - (label.length() * 4 - 1)) / 2);
+        for (int i = 0; i < label.length(); i++) {
+            int[] glyph = glyph(label.charAt(i));
+            for (int y = 0; y < 5; y++) for (int x = 0; x < 3; x++) {
+                int px = start + i * 4 + x;
+                if (px < 22 && (glyph[y] & (1 << (2 - x))) != 0)
+                    pixels[(6 + y) * 64 + px] = 0xffff2525;
+            }
+        }
         return pixels;
     }
     public static String word(long tick) {
         return WORDS[(int)Math.floorMod(tick / 20, WORDS.length)];
+    }
+    private static int[] glyph(char c) {
+        return switch (c) {
+            case 'A' -> new int[]{2,5,7,5,5};
+            case 'C' -> new int[]{7,4,4,4,7};
+            case 'D' -> new int[]{6,5,5,5,6};
+            case 'E' -> new int[]{7,4,6,4,7};
+            case 'G' -> new int[]{7,4,5,5,7};
+            case 'L' -> new int[]{4,4,4,4,7};
+            case 'M' -> new int[]{5,7,7,5,5};
+            case 'N' -> new int[]{5,7,7,7,5};
+            case 'O' -> new int[]{7,5,5,5,7};
+            case 'R' -> new int[]{6,5,6,5,5};
+            case 'S' -> new int[]{7,4,7,1,7};
+            case 'T' -> new int[]{7,2,2,2,2};
+            case 'X' -> new int[]{5,5,2,5,5};
+            case 'Y' -> new int[]{5,5,2,2,2};
+            case 'Z' -> new int[]{7,1,2,4,7};
+            default -> new int[]{0,0,0,0,0};
+        };
     }
     private CyberGlitch() {}
 }
