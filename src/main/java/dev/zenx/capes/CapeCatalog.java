@@ -17,12 +17,19 @@ public final class CapeCatalog {
         new Cape("violet_pulse", "Violet Pulse", true, null),
         new Cape("crimson", "Crimson", false, null)
     );
+    private static volatile List<Cape> cached = null;
 
     public static Path officialDirectory() {
         return FabricLoader.getInstance().getConfigDir().resolve("zenx-capes").resolve("official");
     }
 
+    /** Refresh only when the gallery opens, not on every rendered frame. */
     public static List<Cape> all() {
+        if (cached == null) refresh();
+        return cached;
+    }
+
+    public static synchronized void refresh() {
         List<Cape> result = new ArrayList<>(ALL);
         Path directory = officialDirectory();
         try {
@@ -42,7 +49,7 @@ public final class CapeCatalog {
         } catch (IOException ignored) {
             // The built-in ZENX gallery remains available if local storage is unavailable.
         }
-        return List.copyOf(result);
+        cached = List.copyOf(result);
     }
 
     public static Cape find(String id) {
