@@ -6,7 +6,11 @@ import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.KeyMapping;
-import net.minecraft.network.chat.Component;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.entity.player.AvatarRenderer;
+import net.minecraft.client.renderer.entity.state.AvatarRenderState;
+import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRendererRegistrationCallback;
+import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRenderEvents;
 import com.mojang.blaze3d.platform.InputConstants;
 import org.lwjgl.glfw.GLFW;
 import java.io.IOException;
@@ -45,6 +49,17 @@ public final class ZenxCapes implements ClientModInitializer {
                 }
             }
         });
+
+        LivingEntityFeatureRendererRegistrationCallback.EVENT.register((entityType, entityRenderer, registrationHelper, context) -> {
+            if (entityRenderer instanceof AvatarRenderer<?> avatarRenderer) {
+                registrationHelper.register(new ZenxCapeLayer(avatarRenderer, context.getModelSet()));
+            }
+        });
+        LivingEntityFeatureRenderEvents.ALLOW_CAPE_RENDER.register(state ->
+            ZenxCapes.selection() == null || ZenxCapes.selection().selected().isEmpty()
+        );
+
+        ClientTickEvents.END_CLIENT_TICK.register(ZenxCapeTexture::tick);
 
         CapeCommands.register();
         LOG.info("ZENX Capes initialized. Press V to open the cape gallery.");
