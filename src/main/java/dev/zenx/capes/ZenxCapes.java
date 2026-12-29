@@ -18,6 +18,7 @@ public final class ZenxCapes implements ClientModInitializer {
         } catch (IOException e) {
             LOG.warning("Could not load cape selection: " + e.getMessage());
         }
+        CapeCommands.register();
         LOG.info("ZENX Capes initialized");
     }
 }
