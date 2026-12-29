@@ -16,6 +16,7 @@ public final class CapeGalleryScreen extends Screen {
 
     @Override
     protected void init() {
+        CapeCatalog.refresh();
         List<CapeCatalog.Cape> capes = CapeCatalog.all();
         int pageCount = Math.max(1, (capes.size() + PAGE_SIZE - 1) / PAGE_SIZE);
         page = Math.max(0, Math.min(page, pageCount - 1));
