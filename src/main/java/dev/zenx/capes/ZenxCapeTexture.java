@@ -7,6 +7,7 @@ import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.resources.Identifier;
 
 import java.io.IOException;
+import java.nio.file.Files;
 
 /** Updates the cape GPU texture on client ticks, never during the render pass. */
 public final class ZenxCapeTexture {
@@ -35,7 +36,8 @@ public final class ZenxCapeTexture {
 
         int[] pixels;
         if (cape.textureFile() != null) {
-            try (NativeImage source = NativeImage.read(cape.textureFile())) {
+            try (var input = Files.newInputStream(cape.textureFile());
+                 NativeImage source = NativeImage.read(input)) {
                 if (source.getWidth() != 64 || source.getHeight() != 32) {
                     lastCape = "";
                     return;
