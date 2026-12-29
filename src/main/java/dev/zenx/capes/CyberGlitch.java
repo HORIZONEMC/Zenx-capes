@@ -22,12 +22,12 @@ public final class CyberGlitch {
         }
         // Draw a compact 3x5 glyph label on the back panel.
         String label = word(tick);
-        int start = 12 + Math.max(0, (10 - (label.length() * 4 - 1)) / 2);
+        int start = 22 - (int)Math.floorMod(tick / 2, label.length() * 4 + 10);
         for (int i = 0; i < label.length(); i++) {
             int[] glyph = glyph(label.charAt(i));
             for (int y = 0; y < 5; y++) for (int x = 0; x < 3; x++) {
                 int px = start + i * 4 + x;
-                if (px < 22 && (glyph[y] & (1 << (2 - x))) != 0)
+                if (px >= 12 && px < 22 && (glyph[y] & (1 << (2 - x))) != 0)
                     pixels[(6 + y) * 64 + px] = 0xffff2525;
             }
         }
