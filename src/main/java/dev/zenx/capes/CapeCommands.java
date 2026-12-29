@@ -11,6 +11,11 @@ public final class CapeCommands {
     public static void register() {
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, registry) ->
             dispatcher.register(literal("zenxcapes")
+                .then(literal("gallery").executes(ctx -> {
+                    var client = net.minecraft.client.Minecraft.getInstance();
+                    client.execute(() -> client.setScreen(new CapeGalleryScreen()));
+                    return 1;
+                }))
                 .executes(ctx -> {
                     ctx.getSource().sendFeedback(Component.literal("ZENX Capes: " +
                         CapeCatalog.ALL.stream().map(CapeCatalog.Cape::id).toList() +
